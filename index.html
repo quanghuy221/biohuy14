@@ -1,0 +1,3044 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>QHuy Bio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300..900&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    /* Khôi phục giao diện đã chọn ngay trước khi vẽ khung hình đầu tiên (0ms nhấp nháy) */
+    (() => {
+      document.currentScript?.remove();
+      const themes = {
+        aurora:   ["#050210", "#120832", "#060b22", "#5d34d0", "#ff006e", "#00f0ff", "#a855f7"],
+        rose:     ["#0c0208", "#260718", "#12061c", "#be123c", "#ff0055", "#ff7a59", "#a855f7"],
+        ocean:    ["#020b14", "#041c2c", "#081232", "#0284c7", "#00bbf9", "#00f5d4", "#6366f1"],
+        solar:    ["#0d0502", "#261005", "#140822", "#d97706", "#fb5607", "#ffb703", "#a855f7"],
+        emerald:  ["#020d0a", "#05221a", "#041524", "#059669", "#00f59b", "#00e5ff", "#3b82f6"],
+        sakura:   ["#0d0410", "#250b28", "#0c0f28", "#db2777", "#ff70a6", "#60a5fa", "#c084fc"],
+        amethyst: ["#070212", "#1b0938", "#0a0d26", "#7c3aed", "#f72585", "#4cc9f0", "#9d4edd"],
+        horizon:  ["#0b0702", "#221506", "#0b0d28", "#ca8a04", "#f97316", "#facc15", "#6366f1"],
+        arctic:   ["#020814", "#081a34", "#090c26", "#2563eb", "#38bdf8", "#a5f3fc", "#818cf8"],
+        eclipse:  ["#0d0204", "#28060c", "#140718", "#991b1b", "#ef4444", "#fb923c", "#f43f5e"],
+        neonmint: ["#030d09", "#072219", "#061128", "#0d9488", "#2dd4bf", "#a3e635", "#3b82f6"],
+        galaxy:   ["#030412", "#0e1036", "#160728", "#4338ca", "#f472b6", "#60a5fa", "#c084fc"]
+      };
+      const rgba = (hex, a) => {
+        const n = parseInt(hex.slice(1), 16);
+        return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+      };
+      window.__QHUY_APPLY_THEME_VARS = (t) => {
+        const r = document.documentElement.style;
+        r.setProperty("--bg-void", t[0]);
+        r.setProperty("--bg-mid", t[1]);
+        r.setProperty("--bg-end", t[2]);
+        r.setProperty("--aurora-1", t[3]);
+        r.setProperty("--aurora-2", t[4]);
+        r.setProperty("--aurora-3", t[5]);
+        r.setProperty("--aurora-4", t[6]);
+        r.setProperty("--a1-62", rgba(t[3], 0.62));
+        r.setProperty("--a1-20", rgba(t[3], 0.2));
+        r.setProperty("--a1-16", rgba(t[3], 0.16));
+        r.setProperty("--a2-50", rgba(t[4], 0.5));
+        r.setProperty("--a2-36", rgba(t[4], 0.36));
+        r.setProperty("--a2-30", rgba(t[4], 0.3));
+        r.setProperty("--a2-14", rgba(t[4], 0.14));
+        r.setProperty("--a3-75", rgba(t[5], 0.75));
+        r.setProperty("--a3-42", rgba(t[5], 0.42));
+        r.setProperty("--a3-36", rgba(t[5], 0.36));
+        r.setProperty("--a3-18", rgba(t[5], 0.18));
+        r.setProperty("--a3-12", rgba(t[5], 0.12));
+        r.setProperty("--a4-36", rgba(t[6], 0.36));
+        r.setProperty("--a4-22", rgba(t[6], 0.22));
+        r.setProperty("--a4-16", rgba(t[6], 0.16));
+      };
+      try {
+        const saved = localStorage.getItem("qhuy_theme");
+        window.__QHUY_APPLY_THEME_VARS(themes[saved] || themes.aurora);
+      } catch {
+        window.__QHUY_APPLY_THEME_VARS(themes.aurora);
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-void: #050210;
+      --bg-mid: #120832;
+      --bg-end: #060b22;
+      --aurora-1: #5d34d0;
+      --aurora-2: #ff006e;
+      --aurora-3: #00f0ff;
+      --aurora-4: #a855f7;
+
+      --a1-62: rgba(93, 52, 208, 0.62);
+      --a1-20: rgba(93, 52, 208, 0.2);
+      --a1-16: rgba(93, 52, 208, 0.16);
+      --a2-50: rgba(255, 0, 110, 0.5);
+      --a2-36: rgba(255, 0, 110, 0.36);
+      --a2-30: rgba(255, 0, 110, 0.3);
+      --a2-14: rgba(255, 0, 110, 0.14);
+      --a3-75: rgba(0, 240, 255, 0.75);
+      --a3-42: rgba(0, 240, 255, 0.42);
+      --a3-36: rgba(0, 240, 255, 0.36);
+      --a3-18: rgba(0, 240, 255, 0.18);
+      --a3-12: rgba(0, 240, 255, 0.12);
+      --a4-36: rgba(168, 85, 247, 0.36);
+      --a4-22: rgba(168, 85, 247, 0.22);
+      --a4-16: rgba(168, 85, 247, 0.16);
+
+      --text-primary: rgba(255, 255, 255, 0.97);
+      --text-secondary: rgba(230, 236, 255, 0.76);
+
+      --spring: cubic-bezier(0.22, 1.36, 0.36, 1);
+      --liquid: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: clamp(14px, 0.36vw + 11.5px, 19px);
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    body {
+      min-height: 100dvh;
+      position: relative;
+      background:
+        radial-gradient(circle at 14% 12%, var(--a1-62) 0%, transparent 48%),
+        radial-gradient(circle at 86% 18%, var(--a2-50) 0%, transparent 48%),
+        radial-gradient(circle at 52% 86%, var(--a3-36) 0%, transparent 54%),
+        linear-gradient(148deg, var(--bg-void) 0%, var(--bg-mid) 52%, var(--bg-end) 100%);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeSpeed;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================
+       GPU-Composited Aurora Mesh (Zero runtime blur filters)
+       ========================================================= */
+    .aurora-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      contain: strict;
+    }
+
+    .aurora-mesh {
+      position: absolute;
+      inset: -22%;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .aurora-mesh-a {
+      background:
+        radial-gradient(42% 42% at 22% 24%, var(--a3-36) 0%, var(--a1-16) 48%, transparent 74%),
+        radial-gradient(46% 46% at 78% 72%, var(--a2-36) 0%, var(--a4-16) 50%, transparent 76%);
+      animation: auroraGlideA 18s ease-in-out infinite alternate;
+    }
+
+    .aurora-mesh-b {
+      background:
+        radial-gradient(40% 40% at 76% 24%, var(--a4-36) 0%, var(--a1-16) 48%, transparent 75%),
+        radial-gradient(44% 44% at 26% 78%, var(--a2-30) 0%, var(--a3-12) 50%, transparent 76%);
+      animation: auroraGlideB 22s ease-in-out infinite alternate;
+    }
+
+    /* Oversized Display Layer (18vw) */
+    .giant-display {
+      position: fixed;
+      top: clamp(3rem, 9vh, 6.2rem);
+      left: 50%;
+      transform: translate3d(-50%, 0, 0);
+      z-index: 1;
+      font-size: clamp(4.8rem, 18vw, 19rem);
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      line-height: 0.88;
+      white-space: nowrap;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        var(--a3-12) 55%,
+        rgba(255, 255, 255, 0.02) 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      will-change: transform;
+    }
+
+    /* =========================================================
+       Tap-Anywhere Entry Gate
+       ========================================================= */
+    .entry-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      cursor: pointer;
+      touch-action: manipulation;
+      background: radial-gradient(circle at 50% 45%, rgba(14, 9, 36, 0.78), rgba(5, 2, 16, 0.92) 78%);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.48s var(--liquid), transform 0.48s var(--liquid), visibility 0s linear 0s;
+      will-change: opacity, transform;
+    }
+
+    body.is-entered .entry-gate {
+      opacity: 0;
+      transform: scale3d(1.06, 1.06, 1);
+      visibility: hidden;
+      pointer-events: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      transition: opacity 0.46s var(--liquid), transform 0.46s var(--liquid), visibility 0s linear 0.46s;
+    }
+
+    .entry-card {
+      position: relative;
+      width: min(90vw, 420px);
+      padding: clamp(28px, 4vw, 40px) clamp(22px, 3.5vw, 34px);
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.035) 54%, var(--a3-12));
+      box-shadow: 0 28px 64px -12px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.44);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+      overflow: hidden;
+      animation: entryFloat 4.8s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .entry-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.4px;
+      background: linear-gradient(130deg, var(--aurora-3), rgba(255, 255, 255, 0.25) 45%, var(--aurora-2));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .entry-avatar-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: grid;
+      place-items: center;
+    }
+
+    .entry-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      padding: 2px;
+      background: conic-gradient(from 0deg, var(--aurora-3), var(--aurora-4), var(--aurora-2), var(--aurora-3));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinCW 7.5s linear infinite;
+      will-change: transform;
+    }
+
+    .entry-avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), inset 0 0 0 1.5px rgba(255, 255, 255, 0.48);
+    }
+
+    .entry-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .entry-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+      font-weight: 860;
+      letter-spacing: -0.04em;
+      background: linear-gradient(95deg, #ffffff 10%, var(--aurora-3) 50%, var(--aurora-2) 90%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 20px var(--a3-36);
+    }
+
+    .entry-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 660;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--a3-18), var(--a4-22) 52%, var(--a2-30));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 10px 26px -6px var(--a3-36);
+      animation: ctaBreath 2.4s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    /* =========================================================
+       Translucent Fluent Glass Core Material
+       ========================================================= */
+    .fluent-glass {
+      position: relative;
+      background: linear-gradient(
+        142deg,
+        rgba(255, 255, 255, 0.115) 0%,
+        rgba(255, 255, 255, 0.028) 52%,
+        rgba(255, 255, 255, 0.072) 100%
+      );
+      backdrop-filter: blur(14px) saturate(165%);
+      -webkit-backdrop-filter: blur(14px) saturate(165%);
+      border-radius: clamp(22px, 2.2vw, 30px);
+      box-shadow:
+        0 20px 46px -14px rgba(3, 2, 16, 0.6),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.38),
+        inset 0 -1px 0 0 var(--a3-18);
+      overflow: hidden;
+      contain: layout style paint;
+      isolation: isolate;
+    }
+
+    .fluent-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.25px;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        var(--aurora-3),
+        var(--a2-50) 42%,
+        rgba(255, 255, 255, 0.2) 74%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: var(--glow, 0.36);
+      transition: opacity 0.24s var(--liquid);
+      z-index: 3;
+    }
+
+    .fluent-glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        360px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.13),
+        var(--a3-12) 38%,
+        transparent 74%
+      );
+      pointer-events: none;
+      opacity: var(--glow, 0);
+      transition: opacity 0.24s var(--liquid);
+      z-index: 1;
+    }
+
+    .fluent-glass > * { position: relative; z-index: 2; }
+
+    /* =========================================================
+       Dynamic Island + Player + Loop Toggle + 12 Themes Picker
+       ========================================================= */
+    .island-dock {
+      position: fixed;
+      top: clamp(12px, 2vw, 20px);
+      left: 50%;
+      transform: translate3d(-50%, -18px, 0) scale(0.95);
+      opacity: 0;
+      z-index: 50;
+      width: min(94vw, 790px);
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      transition: opacity 0.6s var(--spring), transform 0.65s var(--spring);
+    }
+
+    body.is-entered .island-dock {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0) scale(1);
+    }
+
+    .dynamic-island {
+      pointer-events: auto;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      width: auto;
+      min-width: min(94vw, 360px);
+      max-width: 100%;
+      padding: 7px 10px;
+      border-radius: 32px;
+      background: linear-gradient(145deg, rgba(14, 10, 36, 0.76), rgba(32, 18, 62, 0.6));
+      backdrop-filter: blur(15px) saturate(170%);
+      -webkit-backdrop-filter: blur(15px) saturate(170%);
+      box-shadow:
+        0 16px 38px -8px rgba(0, 0, 0, 0.56),
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        inset 0 -1px 0 var(--a3-18);
+      transition: padding 0.46s var(--spring), border-radius 0.46s var(--spring), transform 0.44s var(--spring);
+      will-change: transform;
+      contain: layout style;
+    }
+
+    .dynamic-island::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.2px;
+      background: linear-gradient(125deg, var(--aurora-3), rgba(255, 255, 255, 0.24) 45%, var(--aurora-2));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .dynamic-island.is-expanded {
+      width: 100%;
+      padding: 12px 16px 15px;
+      border-radius: 28px;
+    }
+
+    .dynamic-island.is-pulsing {
+      animation: islandLiquidPulse 0.52s var(--spring);
+    }
+
+    .island-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .island-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .island-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 760;
+      font-size: 0.9rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .island-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--aurora-3), var(--aurora-2));
+      box-shadow: 0 0 12px var(--a3-42), inset 0 0 0 1.5px rgba(255, 255, 255, 0.52);
+    }
+
+    .island-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .island-music-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px 4px 6px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      max-width: 195px;
+      transition: transform 0.35s var(--spring), background 0.2s ease;
+    }
+
+    .island-music-chip:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: scale(1.03);
+    }
+
+    .island-mini-play {
+      position: relative;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--aurora-3), var(--aurora-2));
+      color: #ffffff;
+    }
+
+    .island-track-label {
+      font-size: 0.77rem;
+      font-weight: 620;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-swap {
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .icon-swap svg { transition: opacity 0.2s ease, transform 0.32s var(--spring); }
+    .icon-swap .icon-b { position: absolute; opacity: 0; transform: scale(0.7); }
+    .is-active-swap .icon-a { opacity: 0; transform: scale(0.7); }
+    .is-active-swap .icon-b { opacity: 1; transform: scale(1); }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .eq-bar {
+      width: 2.8px;
+      height: 100%;
+      border-radius: 3px;
+      transform-origin: bottom center;
+      transform: scaleY(0.22);
+      will-change: transform;
+    }
+
+    .eq-bar:nth-child(1) { background: linear-gradient(180deg, var(--aurora-3), var(--aurora-1)); }
+    .eq-bar:nth-child(2) { background: linear-gradient(180deg, var(--aurora-1), var(--aurora-4)); }
+    .eq-bar:nth-child(3) { background: linear-gradient(180deg, var(--aurora-4), var(--aurora-2)); }
+    .eq-bar:nth-child(4) { background: linear-gradient(180deg, #fde047, var(--aurora-2)); }
+    .eq-bar:nth-child(5) { background: linear-gradient(180deg, var(--aurora-3), var(--aurora-4)); }
+
+    .island-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .island-nav-compact { display: flex; align-items: center; gap: 3px; }
+
+    .island-link {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 580;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .island-link:hover,
+    .island-link.is-active {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .island-theme-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.4s var(--spring), background 0.2s ease;
+    }
+
+    .island-theme-btn:hover { background: rgba(255, 255, 255, 0.2); transform: scale(1.08); }
+    .island-theme-btn.is-active {
+      background: linear-gradient(135deg, var(--a3-36), var(--a2-36));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .island-toggle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.4s var(--spring), background 0.2s ease;
+    }
+
+    .island-toggle:hover { background: rgba(255, 255, 255, 0.24); transform: scale(1.08); }
+    .dynamic-island.is-expanded .island-toggle {
+      background: var(--a2-36);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    }
+
+    .island-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translate3d(0, -6px, 0);
+      transition:
+        grid-template-rows 0.44s var(--spring),
+        opacity 0.26s ease,
+        transform 0.44s var(--spring),
+        margin-top 0.44s var(--spring);
+      margin-top: 0;
+    }
+
+    .dynamic-island.is-expanded .island-drawer {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      margin-top: 12px;
+    }
+
+    .island-drawer-inner {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .island-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    }
+
+    .island-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .island-tabs {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      gap: 3px;
+    }
+
+    .island-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 640;
+      color: var(--text-secondary);
+      background: transparent;
+      transition: color 0.2s ease, background 0.25s ease, transform 0.32s var(--spring);
+    }
+
+    .island-tab-btn.is-active {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--a3-36), var(--a2-36));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .island-panel { display: none; flex-direction: column; gap: 11px; }
+    .island-panel.is-visible { display: flex; animation: panelFade 0.34s var(--spring); }
+
+    /* Music Player Panel */
+    .island-player {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 12px 13px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.065);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+
+    .player-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .player-track-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 140px;
+    }
+
+    .player-disc-wrap { flex-shrink: 0; will-change: transform; }
+
+    .player-disc {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--aurora-3), var(--aurora-1) 52%, var(--aurora-2));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.44);
+      animation: spinCW 8s linear infinite;
+      animation-play-state: paused;
+      will-change: transform;
+    }
+
+    .dynamic-island.is-playing .player-disc { animation-play-state: running; }
+
+    .player-title {
+      font-size: 0.94rem;
+      font-weight: 760;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-controls { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .loop-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 660;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.35s var(--spring), color 0.2s ease, background 0.22s ease;
+    }
+
+    .loop-toggle-btn:hover { transform: scale(1.05); color: #ffffff; }
+    .loop-toggle-btn:active { transform: scale(0.95); }
+    .loop-toggle-btn.is-on {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--a3-36), var(--a1-20));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .ctrl-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.35s var(--spring), background 0.2s ease;
+    }
+
+    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.2); transform: scale(1.08); }
+    .ctrl-btn:active { transform: scale(0.94); }
+    .ctrl-btn-play {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--aurora-3), var(--aurora-2));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    /* Multi-Color Real-Time Beat-Synced Spectrum Wave (16 GPU Bars) */
+    .spectrum-stage {
+      height: 34px;
+      padding: 4px 6px;
+      border-radius: 12px;
+      background: rgba(6, 4, 20, 0.44);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      overflow: hidden;
+    }
+
+    .spec-bar {
+      flex: 1;
+      height: 100%;
+      border-radius: 4px;
+      transform-origin: bottom center;
+      transform: scaleY(0.14);
+      will-change: transform;
+    }
+
+    .spec-bar:nth-child(6n + 1) { background: linear-gradient(180deg, var(--aurora-3), var(--aurora-1)); }
+    .spec-bar:nth-child(6n + 2) { background: linear-gradient(180deg, #38bdf8, var(--aurora-4)); }
+    .spec-bar:nth-child(6n + 3) { background: linear-gradient(180deg, var(--aurora-4), var(--aurora-2)); }
+    .spec-bar:nth-child(6n + 4) { background: linear-gradient(180deg, #ec4899, var(--aurora-2)); }
+    .spec-bar:nth-child(6n + 5) { background: linear-gradient(180deg, #fde047, var(--aurora-2)); }
+    .spec-bar:nth-child(6n + 6) { background: linear-gradient(180deg, #34d399, var(--aurora-3)); }
+
+    /* Draggable Sliders */
+    .player-progress-row,
+    .volume-row { display: flex; align-items: center; gap: 10px; }
+
+    .player-time,
+    .volume-pct {
+      font-size: 0.72rem;
+      font-weight: 620;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+      min-width: 34px;
+    }
+
+    .player-time.is-end,
+    .volume-pct { text-align: right; }
+
+    .slider-track {
+      position: relative;
+      flex: 1;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .slider-rail {
+      position: relative;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .slider-fill {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--aurora-3), var(--aurora-4), var(--aurora-2));
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    .slider-thumb {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 10px var(--a3-75);
+      transform: translate3d(-50%, -50%, 0);
+      pointer-events: none;
+      transition: transform 0.12s ease;
+      will-change: transform;
+    }
+
+    .volume-icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+      transition: color 0.2s ease, background 0.2s ease, transform 0.32s var(--spring);
+    }
+
+    .volume-icon-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.16); transform: scale(1.08); }
+
+    .playlist-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .playlist-pills, .island-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .track-pill,
+    .island-lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 620;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: transform 0.35s var(--spring), color 0.2s ease, background 0.2s ease;
+    }
+
+    .track-pill:hover,
+    .island-lang-btn:hover { color: #ffffff; transform: translate3d(0, -1.5px, 0); background: rgba(255, 255, 255, 0.16); }
+
+    .track-pill.is-active,
+    .island-lang-btn.is-active {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--a3-36), var(--a2-30));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    /* 12-Theme Fluent Grid */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding: 4px 2px;
+    }
+
+    .theme-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.065);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: transform 0.36s var(--spring), background 0.22s ease, color 0.2s ease;
+    }
+
+    .theme-card:hover { color: #ffffff; background: rgba(255, 255, 255, 0.14); transform: translate3d(0, -2px, 0); }
+    .theme-card.is-selected {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 0 0 1.4px rgba(255, 255, 255, 0.68), 0 8px 20px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    .theme-swatch { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.55); }
+    .theme-label { font-size: 0.76rem; font-weight: 640; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .island-mobile-nav { display: none; gap: 6px; }
+
+    /* =========================================================
+       Main Layout Shell & Spring Entrance
+       ========================================================= */
+    .page-shell {
+      position: relative;
+      z-index: 2;
+      width: min(1200px, 92vw);
+      margin: 0 auto;
+      padding: clamp(86px, 11vh, 118px) 0 clamp(48px, 7vh, 84px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(24px, 3.2vw, 40px);
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0) scale(0.98);
+      transition: opacity 0.7s var(--spring) var(--delay, 0ms), transform 0.75s var(--spring) var(--delay, 0ms);
+    }
+
+    body.is-entered .reveal-item { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+
+    /* =========================================================
+       Hero Stage + 3D Avatar Prism (anh1.png)
+       ========================================================= */
+    .hero-stage {
+      padding: clamp(24px, 4.2vw, 52px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(240px, 0.88fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+    }
+
+    .hero-copy { display: flex; flex-direction: column; gap: clamp(14px, 2vw, 22px); }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 9px; }
+
+    .aurora-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 620;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--a3-18), var(--a4-22));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
+    }
+
+    .hero-heading { font-size: clamp(2.25rem, 4.8vw, 4.3rem); font-weight: 860; line-height: 1.02; letter-spacing: -0.045em; }
+
+    .hero-name-glow {
+      display: inline-block;
+      background: linear-gradient(95deg, #ffffff 4%, var(--aurora-3) 44%, var(--aurora-2) 82%, #ffffff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 20px var(--a3-42);
+      animation: auroraTextFlow 7s linear infinite;
+    }
+
+    .hero-bio { font-size: clamp(0.95rem, 1.12vw, 1.1rem); line-height: 1.7; color: var(--text-secondary); max-width: 55ch; }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 4px; }
+
+    .aurora-btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 680;
+      text-decoration: none;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--aurora-1), var(--aurora-4) 52%, var(--aurora-2));
+      box-shadow: 0 12px 28px -6px var(--a2-50), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+      transition: transform 0.42s var(--spring);
+    }
+
+    .aurora-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+      transform: translate3d(-120%, 0, 0);
+      transition: transform 0.56s var(--liquid);
+      pointer-events: none;
+    }
+
+    .aurora-btn:hover { transform: translate3d(0, -3px, 0) scale(1.025); }
+    .aurora-btn:hover::after { transform: translate3d(120%, 0, 0); }
+    .aurora-btn:active { transform: translate3d(0, 0, 0) scale(0.96); }
+
+    .avatar-prism {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: clamp(24px, 3vw, 34px);
+      border-radius: 26px;
+      background: linear-gradient(158deg, rgba(255, 255, 255, 0.12), var(--a1-20) 52%, var(--a3-12));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 18px 40px rgba(4, 2, 16, 0.42);
+      transition: transform 0.52s var(--spring);
+      will-change: transform;
+      overflow: hidden;
+    }
+
+    .avatar-prism.is-tilting { transition: none; }
+
+    .avatar-prism::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -65%;
+      width: 60%;
+      height: 200%;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.18) 50%, transparent 75%);
+      transform: translate3d(-120%, 0, 0) rotate(18deg);
+      animation: prismSheen 6.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .prism-orbit {
+      position: relative;
+      width: clamp(144px, 13.5vw, 184px);
+      height: clamp(144px, 13.5vw, 184px);
+      display: grid;
+      place-items: center;
+      will-change: transform;
+    }
+
+    .prism-ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      padding: 2.2px;
+      background: conic-gradient(from 0deg, var(--aurora-3), var(--aurora-4), var(--aurora-2), var(--aurora-3));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinCW 9.5s linear infinite;
+      will-change: transform;
+    }
+
+    .prism-ring-inner {
+      position: absolute;
+      inset: 11px;
+      border-radius: 50%;
+      padding: 1.5px;
+      background: conic-gradient(from 180deg, var(--aurora-2), rgba(255, 255, 255, 0.22), var(--aurora-3));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinCCW 13.5s linear infinite;
+      will-change: transform;
+    }
+
+    .prism-satellite {
+      position: absolute;
+      inset: 0;
+      animation: spinCW 6.4s linear infinite;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .prism-satellite::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      transform: translate3d(-50%, 0, 0);
+      background: var(--aurora-3);
+      box-shadow: 0 0 12px var(--aurora-3);
+    }
+
+    .prism-frame {
+      position: relative;
+      width: 70%;
+      height: 70%;
+      border-radius: 30px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--aurora-1), var(--aurora-2));
+      box-shadow: 0 14px 28px rgba(4, 2, 16, 0.5), inset 0 2px 5px rgba(255, 255, 255, 0.52);
+      animation: floatGentle 5.2s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .prism-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.44);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.24) 0%, transparent 46%);
+      pointer-events: none;
+    }
+
+    .prism-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .prism-caption { text-align: center; display: flex; flex-direction: column; gap: 4px; }
+    .prism-title { font-size: 1.1rem; font-weight: 780; letter-spacing: -0.02em; }
+    .prism-sub { font-size: 0.82rem; color: var(--text-secondary); }
+
+    /* =========================================================
+       Orbital Split Stack Stage
+       ========================================================= */
+    .stack-section { display: flex; flex-direction: column; gap: clamp(16px, 2vw, 24px); }
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.7vw, 2.25rem);
+      font-weight: 840;
+      letter-spacing: -0.035em;
+      text-shadow: 0 0 20px var(--a4-36);
+    }
+
+    .section-subtitle { font-size: 0.9rem; color: var(--text-secondary); }
+
+    .split-stage {
+      display: grid;
+      grid-template-columns: minmax(250px, 0.88fr) minmax(0, 1.32fr);
+      gap: clamp(16px, 2.2vw, 26px);
+      align-items: stretch;
+    }
+
+    .stack-rail { position: relative; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+
+    .rail-slider {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: 12px;
+      height: 68px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), var(--a3-18) 55%, var(--a2-14));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 24px -6px rgba(0, 0, 0, 0.35);
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.48s var(--spring);
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    .rail-item {
+      position: relative;
+      z-index: 2;
+      height: 68px;
+      padding: 0 14px;
+      border-radius: 18px;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      transition: transform 0.38s var(--spring);
+    }
+
+    .rail-item:hover { transform: translate3d(4px, 0, 0); }
+    .rail-item:active { transform: scale(0.98); }
+
+    .rail-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(9, 6, 26, 0.48);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      transition: transform 0.45s var(--spring);
+    }
+
+    .rail-item.is-selected .rail-icon,
+    .rail-item:hover .rail-icon { transform: scale(1.08) translate3d(0, -2px, 0); }
+
+    .rail-icon svg { width: 64%; height: 64%; overflow: visible; }
+    .rail-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .rail-name { font-size: 1rem; font-weight: 760; letter-spacing: -0.02em; color: var(--text-primary); }
+    .rail-role { font-size: 0.78rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .rail-arrow {
+      margin-left: auto;
+      opacity: 0;
+      transform: translate3d(-6px, 0, 0);
+      transition: opacity 0.25s ease, transform 0.4s var(--spring);
+      color: var(--aurora-3);
+    }
+
+    .rail-item.is-selected .rail-arrow { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    .stage-viewport {
+      padding: clamp(24px, 3.2vw, 38px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      min-height: 360px;
+    }
+
+    .stage-viewport.is-switching .stage-content { animation: stageSwap 0.44s var(--spring); }
+    .stage-content { display: flex; flex-direction: column; gap: 20px; height: 100%; justify-content: space-between; }
+    .stage-visual-row { display: flex; align-items: center; gap: clamp(18px, 2.5vw, 28px); }
+
+    .stage-orb {
+      position: relative;
+      width: clamp(92px, 9vw, 118px);
+      height: clamp(92px, 9vw, 118px);
+      border-radius: 28px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(10, 6, 30, 0.5);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 14px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    .stage-orb-ring {
+      position: absolute;
+      inset: -7px;
+      border-radius: 34px;
+      padding: 1.5px;
+      background: conic-gradient(from 0deg, var(--stage-accent, var(--aurora-3)), transparent 45%, var(--aurora-2) 75%, var(--stage-accent, var(--aurora-3)));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinCW 8s linear infinite;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .stage-orb svg { width: 58%; height: 58%; overflow: visible; }
+    .stage-title-group { display: flex; flex-direction: column; gap: 6px; }
+
+    .stage-badge {
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 660;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .stage-heading { font-size: clamp(1.35rem, 2.2vw, 1.85rem); font-weight: 820; letter-spacing: -0.03em; line-height: 1.15; }
+    .stage-desc { font-size: clamp(0.95rem, 1.1vw, 1.05rem); line-height: 1.68; color: var(--text-secondary); }
+    .stage-tags { display: flex; flex-wrap: wrap; gap: 9px; }
+
+    .stage-tag {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 620;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.35s var(--spring), background 0.22s ease;
+    }
+
+    .stage-tag:hover { transform: translate3d(0, -2px, 0); background: rgba(255, 255, 255, 0.18); }
+
+    /* =========================================================
+       GPU-Only SVG Icon Animations
+       ========================================================= */
+    .anim-cpp { animation: floatGentle 4s ease-in-out infinite; }
+    .anim-cpp .cpp-plus { transform-origin: 45px 32px; animation: plusPulse 2.6s ease-in-out infinite; }
+    .anim-cs { animation: floatGentle 4.4s ease-in-out infinite 0.35s; }
+    .anim-cs .cs-sharp { transform-origin: 43px 32px; animation: sharpTilt 4.2s ease-in-out infinite; }
+    .anim-html { animation: floatGentle 4.2s ease-in-out infinite 0.7s; }
+    .anim-html .html-five { transform-origin: 32px 32px; animation: shieldBreath 3.8s ease-in-out infinite; }
+    .anim-js { animation: floatGentle 3.9s ease-in-out infinite 1.05s; }
+    .anim-lua { animation: floatGentle 4.6s ease-in-out infinite 0.5s; }
+    .lua-orbit-group { transform-origin: 32px 32px; animation: spinCW 4.8s linear infinite; will-change: transform; }
+
+    /* =========================================================
+       Fluent Glass Warning Modal (Shortcut Auto-Close & DevTools Guard)
+       ========================================================= */
+    .shield-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(5, 2, 16, 0.62);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s var(--liquid), visibility 0s linear 0.28s;
+    }
+
+    .shield-overlay.is-active {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.28s var(--liquid), visibility 0s linear 0s;
+    }
+
+    .shield-box {
+      position: relative;
+      width: min(92vw, 430px);
+      padding: 28px 26px 24px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(20, 14, 52, 0.9), rgba(42, 18, 78, 0.8));
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 13px;
+      transform: translate3d(0, 18px, 0) scale(0.92);
+      opacity: 0;
+      transition: transform 0.44s var(--spring), opacity 0.26s ease;
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+
+    .shield-overlay.is-active .shield-box { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+
+    .shield-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.3px;
+      background: linear-gradient(130deg, var(--aurora-3), rgba(255, 255, 255, 0.26) 45%, var(--aurora-2));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .shield-icon-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--a2-30), var(--a3-18));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
+      animation: shieldPulse 2.2s ease-in-out infinite;
+    }
+
+    .shield-title { font-size: 1.24rem; font-weight: 800; letter-spacing: -0.025em; }
+    .shield-desc { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.55; }
+    .shield-countdown-wrap { width: 100%; display: flex; flex-direction: column; gap: 7px; margin-top: 2px; }
+    .shield-countdown-bar { width: 100%; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+    .shield-countdown-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--aurora-3), var(--aurora-2));
+      transform-origin: left center;
+      transform: scaleX(1);
+      will-change: transform;
+    }
+    .shield-countdown-fill.is-running { animation: countdownShrink 4s linear forwards; }
+    .shield-timer-text { font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+
+    .shield-close-btn {
+      margin-top: 4px;
+      width: 100%;
+      padding: 11px 18px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 680;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.08));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
+      transition: transform 0.36s var(--spring), background 0.2s ease;
+    }
+
+    .shield-close-btn:hover { background: linear-gradient(135deg, var(--a3-36), var(--a2-30)); transform: translate3d(0, -2px, 0); }
+    .shield-close-btn:active { transform: scale(0.97); }
+
+    .shield-overlay.is-devtools .shield-countdown-wrap,
+    .shield-overlay.is-devtools .shield-close-btn {
+      display: none;
+    }
+
+    /* =========================================================
+       Keyframes
+       ========================================================= */
+    @keyframes panelFade { from { opacity: 0.4; transform: translate3d(0, 6px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes entryFloat { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -6px, 0); } }
+    @keyframes ctaBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+    @keyframes countdownShrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+    @keyframes shieldPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+    @keyframes islandLiquidPulse {
+      0% { transform: scale3d(1, 1, 1); }
+      35% { transform: scale3d(1.045, 0.955, 1); }
+      70% { transform: scale3d(0.988, 1.018, 1); }
+      100% { transform: scale3d(1, 1, 1); }
+    }
+    @keyframes stageSwap { 0% { opacity: 0.45; transform: translate3d(12px, 0, 0) scale(0.985); } 100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+    @keyframes auroraGlideA { 0% { transform: translate3d(-3.5%, -2%, 0) scale(1); } 100% { transform: translate3d(4%, 3%, 0) scale(1.06); } }
+    @keyframes auroraGlideB { 0% { transform: translate3d(3%, 2%, 0) scale(1.04); } 100% { transform: translate3d(-4%, -2.5%, 0) scale(1); } }
+    @keyframes auroraTextFlow { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+    @keyframes prismSheen { 0%, 60% { transform: translate3d(-120%, 0, 0) rotate(18deg); } 100% { transform: translate3d(280%, 0, 0) rotate(18deg); } }
+    @keyframes spinCW { to { transform: rotate(360deg); } }
+    @keyframes spinCCW { to { transform: rotate(-360deg); } }
+    @keyframes floatGentle { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -6px, 0); } }
+    @keyframes plusPulse { 0%, 100% { opacity: 0.9; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+    @keyframes sharpTilt { 0%, 100% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(-7deg) scale(1.06); } }
+    @keyframes shieldBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+    /* =========================================================
+       Responsive Scaling
+       ========================================================= */
+    @media (max-width: 960px) {
+      .hero-stage, .split-stage { grid-template-columns: 1fr; }
+      .stage-viewport { min-height: 0; }
+      .theme-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell { width: 94vw; padding-top: 86px; }
+      .dynamic-island { width: 100%; min-width: 0; }
+      .island-nav-compact { display: none; }
+      .island-mobile-nav { display: flex; }
+      .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stage-visual-row { flex-direction: column; align-items: flex-start; }
+      .hero-cta-row .aurora-btn { width: 100%; }
+    }
+
+    @media (min-width: 1680px) {
+      .page-shell { width: min(1380px, 86vw); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Shared Gradient Definitions -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none;opacity:0">
+    <defs>
+      <linearGradient id="cppGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#00F0FF" />
+        <stop offset="55%" stop-color="#00599C" />
+        <stop offset="100%" stop-color="#5D34D0" />
+      </linearGradient>
+      <linearGradient id="csGrad" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#EC4899" />
+        <stop offset="50%" stop-color="#A855F7" />
+        <stop offset="100%" stop-color="#5D34D0" />
+      </linearGradient>
+      <linearGradient id="htmlGrad" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FF6B4A" />
+        <stop offset="55%" stop-color="#E34F26" />
+        <stop offset="100%" stop-color="#FF006E" />
+      </linearGradient>
+      <linearGradient id="jsGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FDE047" />
+        <stop offset="65%" stop-color="#F7DF1E" />
+        <stop offset="100%" stop-color="#F59E0B" />
+      </linearGradient>
+      <radialGradient id="luaPlanet" cx="35%" cy="32%" r="68%">
+        <stop offset="0%" stop-color="#00F0FF" />
+        <stop offset="44%" stop-color="#3B82F6" />
+        <stop offset="100%" stop-color="#1E1B6E" />
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <!-- Audio Engine -->
+  <audio id="bgAudio" preload="auto"></audio>
+
+  <!-- Lightweight GPU Aurora Mesh -->
+  <div class="aurora-stage" aria-hidden="true">
+    <div class="aurora-mesh aurora-mesh-a"></div>
+    <div class="aurora-mesh aurora-mesh-b"></div>
+  </div>
+
+  <!-- Oversized Aurora Display Layer -->
+  <div class="giant-display" id="giantDisplay" aria-hidden="true">QHUY</div>
+
+  <!-- Tap-Anywhere Entry Gate -->
+  <div
+    class="entry-gate"
+    id="entryGate"
+    role="button"
+    tabindex="0"
+    aria-label="Bio QHuy — Chạm vào bất kì đâu để bắt đầu"
+  >
+    <div class="entry-card">
+      <div class="entry-avatar-wrap">
+        <div class="entry-ring" aria-hidden="true"></div>
+        <div class="entry-avatar">
+          <img src="anh1.png" alt="QHuy" />
+        </div>
+      </div>
+      <div class="entry-title">Bio QHuy</div>
+      <div class="entry-cta-pill">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 18V6L20 4V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="6.5" cy="18" r="2.5" stroke="currentColor" stroke-width="2" />
+          <circle cx="17.5" cy="16" r="2.5" stroke="currentColor" stroke-width="2" />
+        </svg>
+        <span>Chạm vào bất kì đâu để bắt đầu</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Morphing Dynamic Island -->
+  <header class="island-dock" id="islandDock">
+    <div class="dynamic-island" id="dynamicIsland">
+      <div class="island-bar">
+        <div class="island-left">
+          <a href="#intro" class="island-brand">
+            <span class="island-avatar">
+              <img src="anh1.png" alt="QHuy" />
+            </span>
+            <span>QHuy</span>
+          </a>
+
+          <!-- Compact Live Music Chip -->
+          <button
+            type="button"
+            class="island-music-chip"
+            id="islandQuickPlayBtn"
+            aria-label="Phát hoặc tạm dừng nhạc"
+          >
+            <span class="island-mini-play icon-swap" id="miniPlayIcon" aria-hidden="true">
+              <svg class="icon-a" width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5V19L19 12L8 5Z" />
+              </svg>
+              <svg class="icon-b" width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="5" width="4" height="14" rx="1" />
+                <rect x="14" y="5" width="4" height="14" rx="1" />
+              </svg>
+            </span>
+            <span class="island-track-label" id="islandMiniTrack">Nhạc 1</span>
+            <span class="eq-bars" id="miniEqBars" aria-hidden="true">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </span>
+          </button>
+        </div>
+
+        <div class="island-right">
+          <nav class="island-nav-compact" aria-label="Điều hướng">
+            <a href="#intro" class="island-link is-active">Giới thiệu</a>
+            <a href="#stack" class="island-link">Ngôn ngữ</a>
+          </nav>
+
+          <button
+            type="button"
+            class="island-theme-btn"
+            id="islandThemeShortcut"
+            aria-label="Chọn 12 giao diện màu"
+            title="Chọn 12 giao diện màu"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3C7 3 3 7 3 12C3 16.4 6.6 20 11 20C12.1 20 13 19.1 13 18C13 17.5 12.8 17 12.5 16.6C12.2 16.2 12 15.8 12 15.3C12 14.2 12.9 13.3 14 13.3H16.5C19.5 13.3 21 11.4 21 8.8C21 5.6 17 3 12 3Z" stroke="currentColor" stroke-width="1.9" />
+              <circle cx="8" cy="10.5" r="1.2" fill="currentColor" />
+              <circle cx="11.5" cy="7.5" r="1.2" fill="currentColor" />
+              <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="island-toggle icon-swap"
+            id="islandToggleBtn"
+            aria-expanded="false"
+            aria-controls="islandDrawer"
+            aria-label="Mở rộng Dynamic Island"
+          >
+            <svg class="icon-a" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <svg class="icon-b" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expanded Dynamic Island: Music Player | 12 Themes -->
+      <div class="island-drawer" id="islandDrawer">
+        <div class="island-drawer-inner">
+          <div class="island-divider"></div>
+
+          <div class="island-mode-bar">
+            <div class="island-tabs" role="tablist" aria-label="Chế độ Dynamic Island">
+              <button type="button" class="island-tab-btn is-active" data-tab="music" role="tab" aria-selected="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 18V6L20 4V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="6.5" cy="18" r="2.5" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span>Trình phát nhạc</span>
+              </button>
+              <button type="button" class="island-tab-btn" data-tab="themes" role="tab" aria-selected="false">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+                  <circle cx="12" cy="12" r="3" fill="currentColor" />
+                </svg>
+                <span>12 Giao diện</span>
+              </button>
+            </div>
+
+            <div class="island-mobile-nav">
+              <a href="#intro" class="island-link">Giới thiệu</a>
+              <a href="#stack" class="island-link">Ngôn ngữ</a>
+            </div>
+          </div>
+
+          <!-- Panel 1: Music Player -->
+          <div class="island-panel is-visible" id="panelMusic">
+            <div class="island-player">
+              <div class="player-top">
+                <div class="player-track-info">
+                  <div class="player-disc-wrap" id="playerDiscBeat">
+                    <div class="player-disc" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 18V6L20 4V16" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="6.5" cy="18" r="2.5" stroke="#FFFFFF" stroke-width="2" />
+                        <circle cx="17.5" cy="16" r="2.5" stroke="#FFFFFF" stroke-width="2" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="player-title" id="playerTitle">Nhạc 1</div>
+                </div>
+
+                <div class="player-controls">
+                  <button
+                    type="button"
+                    class="loop-toggle-btn is-on"
+                    id="loopToggleBtn"
+                    aria-pressed="true"
+                    aria-label="Bật hoặc tắt lặp lại bài hát"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M17 2L21 6L17 10" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M3 11V9C3 7.3 4.3 6 6 6H21" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+                      <path d="M7 22L3 18L7 14" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M21 13V15C21 16.7 19.7 18 18 18H3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+                    </svg>
+                    <span id="loopLabel">Lặp: Bật</span>
+                  </button>
+
+                  <button type="button" class="ctrl-btn" id="prevTrackBtn" aria-label="Bài trước">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M6 6H8V18H6V6ZM9.5 12L18 18V6L9.5 12Z" />
+                    </svg>
+                  </button>
+                  <button type="button" class="ctrl-btn ctrl-btn-play icon-swap" id="mainPlayBtn" aria-label="Phát nhạc">
+                    <svg class="icon-a" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5V19L19 12L8 5Z" />
+                    </svg>
+                    <svg class="icon-b" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <rect x="6" y="5" width="4" height="14" rx="1" />
+                      <rect x="14" y="5" width="4" height="14" rx="1" />
+                    </svg>
+                  </button>
+                  <button type="button" class="ctrl-btn" id="nextTrackBtn" aria-label="Bài tiếp theo">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M16 6H18V18H16V6ZM6 18L14.5 12L6 6V18Z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 16-Bar Multi-Color Real-Time Beat Spectrum -->
+              <div class="spectrum-stage" id="spectrumStage" aria-hidden="true"></div>
+
+              <!-- Draggable Progress Bar -->
+              <div class="player-progress-row">
+                <span class="player-time" id="currentTimeLabel">0:00</span>
+                <div
+                  class="slider-track"
+                  id="progressTrack"
+                  role="slider"
+                  aria-label="Tiến độ bài hát"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+                >
+                  <div class="slider-rail">
+                    <div class="slider-fill" id="progressFill"></div>
+                  </div>
+                  <div class="slider-thumb" id="progressThumb"></div>
+                </div>
+                <span class="player-time is-end" id="durationLabel">0:00</span>
+              </div>
+
+              <!-- Draggable Volume Slider (Mặc định 23%) -->
+              <div class="volume-row">
+                <button
+                  type="button"
+                  class="volume-icon-btn icon-swap"
+                  id="muteBtn"
+                  aria-label="Tắt hoặc bật âm thanh"
+                >
+                  <svg class="icon-a" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M11 5L6 9H2V15H6L11 19V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                    <path d="M15.5 8.5C16.8 9.8 16.8 14.2 15.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                  <svg class="icon-b" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M11 5L6 9H2V15H6L11 19V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                    <path d="M16 9L21 14M21 9L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </button>
+
+                <div
+                  class="slider-track"
+                  id="volumeTrack"
+                  role="slider"
+                  aria-label="Âm lượng"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="23"
+                >
+                  <div class="slider-rail">
+                    <div class="slider-fill" id="volumeFill"></div>
+                  </div>
+                  <div class="slider-thumb" id="volumeThumb"></div>
+                </div>
+
+                <span class="volume-pct" id="volumePctLabel">23%</span>
+              </div>
+
+              <!-- Track Selector Pills -->
+              <div class="playlist-row">
+                <div class="playlist-pills" id="playlistPills"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: 12 Aurora Themes Picker -->
+          <div class="island-panel" id="panelThemes">
+            <div class="theme-grid" id="themeGrid" role="radiogroup" aria-label="12 giao diện màu"></div>
+          </div>
+
+          <!-- Language Quick-Switch -->
+          <div class="island-pills" id="islandPills">
+            <button type="button" class="island-lang-btn is-active" data-lang="cpp">C++</button>
+            <button type="button" class="island-lang-btn" data-lang="cs">C#</button>
+            <button type="button" class="island-lang-btn" data-lang="html">HTML</button>
+            <button type="button" class="island-lang-btn" data-lang="js">JS</button>
+            <button type="button" class="island-lang-btn" data-lang="lua">Lua</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Shell -->
+  <main class="page-shell" id="appRoot">
+    <!-- Hero Fluent Glass Stage -->
+    <section id="intro" class="fluent-glass hero-stage reveal-item" style="--delay: 40ms">
+      <div class="hero-copy">
+        <div class="hero-badges">
+          <span class="aurora-pill">QHuy</span>
+          <span class="aurora-pill">C++ · C# · HTML · JS · Lua</span>
+        </div>
+
+        <h1 class="hero-heading">
+          Xin chào, mình là <span class="hero-name-glow">QHuy</span>
+        </h1>
+
+        <p class="hero-bio">
+          Trang Bio của QHuy — ...
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#stack" class="aurora-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M13 3L4 14H12L11 21L20 10H12L13 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Khám phá ngôn ngữ</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3D Floating Avatar Prism (anh1.png) -->
+      <div class="avatar-prism" id="tiltPrism">
+        <div class="prism-orbit" id="prismBeatOrbit">
+          <div class="prism-ring-outer" aria-hidden="true"></div>
+          <div class="prism-ring-inner" aria-hidden="true"></div>
+          <div class="prism-satellite" aria-hidden="true"></div>
+          <div class="prism-frame">
+            <img src="anh1.png" alt="Ảnh đại diện QHuy" />
+          </div>
+        </div>
+        <div class="prism-caption">
+          <div class="prism-title">QHuy</div>
+          <div class="prism-sub">C++ · C# · HTML · JS · Lua</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Orbital Split Stack Stage -->
+    <section id="stack" class="stack-section reveal-item" style="--delay: 140ms">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Ngôn ngữ sử dụng</h2>
+          <p class="section-subtitle">Chọn ngôn ngữ để xem chi tiết</p>
+        </div>
+      </div>
+
+      <div class="split-stage">
+        <div class="fluent-glass stack-rail" role="tablist" aria-label="Danh sách ngôn ngữ lập trình">
+          <div class="rail-slider" id="railSlider" aria-hidden="true"></div>
+
+          <button type="button" class="rail-item is-selected" role="tab" aria-selected="true" data-lang="cpp" data-index="0">
+            <span class="rail-icon">
+              <svg class="anim-cpp" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M32 5L55 18.2V45.8L32 59L9 45.8V18.2L32 5Z" fill="url(#cppGrad)" stroke="rgba(255,255,255,0.52)" stroke-width="1.6" />
+                <path d="M35.5 39.2C33.6 41.2 31 42.3 28 42.3C22.2 42.3 17.8 37.9 17.8 32C17.8 26.1 22.2 21.7 28 21.7C31.1 21.7 33.7 22.8 35.6 24.9L31.4 28.4C30.5 27.3 29.4 26.7 28 26.7C25.2 26.7 23.3 28.9 23.3 32C23.3 35.1 25.2 37.3 28 37.3C29.4 37.3 30.6 36.7 31.5 35.6L35.5 39.2Z" fill="#FFFFFF" />
+                <g class="cpp-plus" fill="#FFFFFF">
+                  <path d="M40.5 28.5H42.7V30.9H45V33.1H42.7V35.5H40.5V33.1H38.2V30.9H40.5V28.5Z" />
+                  <path d="M48.5 28.5H50.7V30.9H53V33.1H50.7V35.5H48.5V33.1H46.2V30.9H48.5V28.5Z" />
+                </g>
+              </svg>
+            </span>
+            <span class="rail-meta">
+              <span class="rail-name">C++</span>
+              <span class="rail-role">Hiệu năng &amp; Bộ nhớ</span>
+            </span>
+            <svg class="rail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <button type="button" class="rail-item" role="tab" aria-selected="false" data-lang="cs" data-index="1">
+            <span class="rail-icon">
+              <svg class="anim-cs" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M32 5L55 18.2V45.8L32 59L9 45.8V18.2L32 5Z" fill="url(#csGrad)" stroke="rgba(255,255,255,0.52)" stroke-width="1.6" />
+                <path d="M35.8 39.4C33.8 41.3 31.1 42.4 28.1 42.4C22.2 42.4 17.7 37.9 17.7 32C17.7 26.1 22.2 21.6 28.1 21.6C31.2 21.6 33.9 22.8 35.8 24.8L31.6 28.4C30.6 27.3 29.4 26.7 28 26.7C25.2 26.7 23.2 28.9 23.2 32C23.2 35.1 25.2 37.3 28 37.3C29.4 37.3 30.7 36.7 31.6 35.6L35.8 39.4Z" fill="#FFFFFF" />
+                <g class="cs-sharp" fill="#FFFFFF">
+                  <rect x="40.5" y="25.5" width="2.4" height="13" rx="1" transform="skewX(-10)" />
+                  <rect x="46.2" y="25.5" width="2.4" height="13" rx="1" transform="skewX(-10)" />
+                  <rect x="37.2" y="29" width="12.6" height="2.2" rx="1" />
+                  <rect x="36.5" y="33.4" width="12.6" height="2.2" rx="1" />
+                </g>
+              </svg>
+            </span>
+            <span class="rail-meta">
+              <span class="rail-name">C#</span>
+              <span class="rail-role">Ứng dụng &amp; Công cụ</span>
+            </span>
+            <svg class="rail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <button type="button" class="rail-item" role="tab" aria-selected="false" data-lang="html" data-index="2">
+            <span class="rail-icon">
+              <svg class="anim-html" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M11 9H53L49.1 48.2L32 55L14.9 48.2L11 9Z" fill="url(#htmlGrad)" stroke="rgba(255,255,255,0.52)" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M32 13.5V50.4L45.2 45.2L48.3 13.5H32Z" fill="rgba(255, 255, 255, 0.14)" />
+                <path class="html-five" d="M21 19H43L42.4 24.4H26.9L27.4 29.8H41.8L40.5 43.2L32 45.8L23.5 43.2L22.9 36.6H28.3L28.7 39.3L32 40.2L35.3 39.3L35.8 34.8H22.4L21 19Z" fill="#FFFFFF" />
+              </svg>
+            </span>
+            <span class="rail-meta">
+              <span class="rail-name">HTML</span>
+              <span class="rail-role">Cấu trúc Web</span>
+            </span>
+            <svg class="rail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <button type="button" class="rail-item" role="tab" aria-selected="false" data-lang="js" data-index="3">
+            <span class="rail-icon">
+              <svg class="anim-js" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <rect x="9" y="9" width="46" height="46" rx="13" fill="url(#jsGrad)" stroke="rgba(255,255,255,0.56)" stroke-width="1.6" />
+                <path d="M29.5 31.2V43.4C29.5 47.4 27.1 49.4 23.6 49.4C20.9 49.4 18.8 48 17.8 45.8L21.6 43.5C22.2 44.5 22.8 45 23.7 45C24.8 45 25.3 44.4 25.3 43.1V31.2H29.5ZM33.4 45.2L37.2 42.9C38.1 44.4 39.3 45.3 41.3 45.3C43 45.3 44 44.5 44 43.4C44 42.1 42.9 41.6 40.9 40.7L39.8 40.2C36.6 38.8 34.5 37.1 34.5 33.7C34.5 30.5 37 28 40.8 28C43.6 28 45.6 29 47.1 31.5L43.5 33.8C42.7 32.5 41.9 32 40.8 32C39.5 32 38.7 32.8 38.7 33.7C38.7 34.9 39.5 35.4 41.7 36.4L42.8 36.9C46.5 38.5 48.5 40.2 48.5 43.5C48.5 47.2 45.6 49.4 41.4 49.4C37.4 49.4 34.7 47.6 33.4 45.2Z" fill="#14111F" />
+              </svg>
+            </span>
+            <span class="rail-meta">
+              <span class="rail-name">JS</span>
+              <span class="rail-role">Tương tác &amp; Logic</span>
+            </span>
+            <svg class="rail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <button type="button" class="rail-item" role="tab" aria-selected="false" data-lang="lua" data-index="4">
+            <span class="rail-icon">
+              <svg class="anim-lua" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <circle cx="32" cy="32" r="24" stroke="rgba(0, 240, 255, 0.42)" stroke-width="1.4" stroke-dasharray="4 4" />
+                <circle cx="32" cy="32" r="17.5" fill="url(#luaPlanet)" stroke="rgba(255,255,255,0.5)" stroke-width="1.4" />
+                <circle cx="38.5" cy="25.5" r="4.5" fill="#FFFFFF" opacity="0.95" />
+                <g class="lua-orbit-group">
+                  <circle cx="51" cy="17" r="4.5" fill="#00F0FF" stroke="#FFFFFF" stroke-width="1.2" />
+                </g>
+              </svg>
+            </span>
+            <span class="rail-meta">
+              <span class="rail-name">Lua</span>
+              <span class="rail-role">Scripting &amp; Tự động hóa</span>
+            </span>
+            <svg class="rail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div
+          class="fluent-glass stage-viewport"
+          id="stageViewport"
+          style="--stage-accent: #00F0FF;"
+          aria-live="polite"
+        >
+          <div class="stage-content">
+            <div class="stage-visual-row">
+              <div class="stage-orb">
+                <div class="stage-orb-ring" aria-hidden="true"></div>
+                <div id="stageIconSlot"></div>
+              </div>
+              <div class="stage-title-group">
+                <span class="stage-badge" id="stageBadge">C++</span>
+                <h3 class="stage-heading" id="stageHeading">C++ — Xử lý hệ thống &amp; hiệu năng</h3>
+              </div>
+            </div>
+
+            <p class="stage-desc" id="stageDesc">
+              Dùng cho các tác vụ đòi hỏi tốc độ thực thi cao, kiểm soát bộ nhớ chặt chẽ và xây dựng module nền tảng ổn định.
+            </p>
+
+            <div class="stage-tags" id="stageTags">
+              <span class="stage-tag">Tối ưu tốc độ</span>
+              <span class="stage-tag">Quản lý bộ nhớ</span>
+              <span class="stage-tag">Native App</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fluent Glass Warning Modal (Auto-dismiss for shortcuts + Instant DOM Hide/Restore for DevTools) -->
+  <div class="shield-overlay" id="shieldOverlay" role="alertdialog" aria-modal="true" aria-labelledby="shieldTitle" aria-hidden="true">
+    <div class="shield-box" id="shieldBox">
+      <div class="shield-icon-badge" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3L4 6.5V12C4 16.9 7.4 21.3 12 22.5C16.6 21.3 20 16.9 20 12V6.5L12 3Z" stroke="#00F0FF" stroke-width="1.9" stroke-linejoin="round" />
+          <path d="M12 8.5V12.5" stroke="#FF006E" stroke-width="2.1" stroke-linecap="round" />
+          <circle cx="12" cy="15.8" r="1.15" fill="#FF006E" />
+        </svg>
+      </div>
+      <div class="shield-title" id="shieldTitle">Thao tác bị hạn chế</div>
+      <p class="shield-desc" id="shieldDesc">Phím tắt kiểm tra phần tử và sao chép trang đã được tắt.</p>
+
+      <div class="shield-countdown-wrap">
+        <div class="shield-countdown-bar" aria-hidden="true">
+          <div class="shield-countdown-fill" id="shieldCountdownFill"></div>
+        </div>
+        <div class="shield-timer-text" id="shieldTimerText">Tự động đóng sau 4 giây</div>
+      </div>
+
+      <button type="button" class="shield-close-btn" id="closeShieldBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <span>Đóng cảnh báo</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // Gỡ thẻ script khỏi DOM ngay sau khi nạp để ẩn khỏi tab Elements
+      document.currentScript?.remove();
+
+      const auroraStage = document.querySelector(".aurora-stage");
+      const giantDisplay = document.getElementById("giantDisplay");
+      const entryGate = document.getElementById("entryGate");
+      const islandDock = document.getElementById("islandDock");
+      const appRoot = document.getElementById("appRoot");
+
+      const shieldOverlay = document.getElementById("shieldOverlay");
+      const shieldBox = document.getElementById("shieldBox");
+      const shieldTitle = document.getElementById("shieldTitle");
+      const shieldDesc = document.getElementById("shieldDesc");
+      const shieldCountdownFill = document.getElementById("shieldCountdownFill");
+      const shieldTimerText = document.getElementById("shieldTimerText");
+      const closeShieldBtn = document.getElementById("closeShieldBtn");
+
+      // 1. DevTools Guard + Element Vault (Ẩn toàn bộ phần tử DOM khi mở DevTools, tự khôi phục khi đóng)
+      const protectedNodes = [auroraStage, giantDisplay, entryGate, islandDock, appRoot].filter(Boolean);
+      const elementVault = document.createDocumentFragment();
+      let isDevToolsLocked = false;
+      let wasPlayingBeforeLock = false;
+      let warningTimer = null;
+      let countdownInterval = null;
+
+      function hideWarning() {
+        if (isDevToolsLocked) return;
+        clearTimeout(warningTimer);
+        clearInterval(countdownInterval);
+        shieldOverlay.classList.remove("is-active", "is-devtools");
+        shieldOverlay.setAttribute("aria-hidden", "true");
+        shieldCountdownFill.classList.remove("is-running");
+      }
+
+      function showShortcutWarning(reasonText) {
+        if (isDevToolsLocked) return;
+        clearTimeout(warningTimer);
+        clearInterval(countdownInterval);
+
+        shieldOverlay.classList.remove("is-devtools");
+        shieldTitle.textContent = "Thao tác bị hạn chế";
+        shieldDesc.textContent = reasonText || "Phím tắt kiểm tra phần tử và sao chép trang đã được tắt.";
+
+        let remainingSec = 4;
+        shieldTimerText.textContent = `Tự động đóng sau ${remainingSec} giây`;
+
+        shieldCountdownFill.classList.remove("is-running");
+        void shieldCountdownFill.offsetWidth;
+        shieldCountdownFill.classList.add("is-running");
+
+        shieldOverlay.classList.add("is-active");
+        shieldOverlay.setAttribute("aria-hidden", "false");
+
+        countdownInterval = setInterval(() => {
+          remainingSec -= 1;
+          if (remainingSec > 0) {
+            shieldTimerText.textContent = `Tự động đóng sau ${remainingSec} giây`;
+          } else {
+            clearInterval(countdownInterval);
+          }
+        }, 1000);
+
+        warningTimer = setTimeout(hideWarning, 4000);
+      }
+
+      function lockForDevTools() {
+        if (isDevToolsLocked) return;
+        isDevToolsLocked = true;
+        clearTimeout(warningTimer);
+        clearInterval(countdownInterval);
+        shieldCountdownFill.classList.remove("is-running");
+
+        // Tạm dừng nhạc nếu đang phát để tránh phát ngầm khi cảnh báo
+        if (typeof bgAudio !== "undefined" && !bgAudio.paused) {
+          wasPlayingBeforeLock = true;
+          bgAudio.pause();
+          syncPlayUI(false);
+        }
+
+        // Rút toàn bộ cây phần tử giao diện vào bộ nhớ tạm -> tab Elements không còn thấy code giao diện
+        for (let i = 0; i < protectedNodes.length; i++) {
+          if (protectedNodes[i].parentNode) {
+            elementVault.appendChild(protectedNodes[i]);
+          }
+        }
+
+        shieldTitle.textContent = "Phát hiện DevTools đang mở";
+        shieldDesc.textContent = "Toàn bộ phần tử giao diện đã được ẩn để bảo vệ mã nguồn. Hãy đóng DevTools để tiếp tục sử dụng bình thường.";
+        shieldOverlay.classList.add("is-active", "is-devtools");
+        shieldOverlay.setAttribute("aria-hidden", "false");
+      }
+
+      function unlockFromDevTools() {
+        if (!isDevToolsLocked) return;
+        isDevToolsLocked = false;
+
+        // Khôi phục toàn bộ phần tử DOM trở lại bình thường ngay khi tắt DevTools
+        document.body.insertBefore(elementVault, shieldOverlay);
+        shieldOverlay.classList.remove("is-active", "is-devtools");
+        shieldOverlay.setAttribute("aria-hidden", "true");
+
+        if (wasPlayingBeforeLock) {
+          wasPlayingBeforeLock = false;
+          playAudioSafe();
+        }
+        if (dynamicIsland.classList.contains("is-expanded") && activeIslandTab === "music") {
+          requestAnimationFrame(() => {
+            refreshSliderWidths();
+            updateProgressVisual(bgAudio.duration ? bgAudio.currentTime / bgAudio.duration : 0);
+            updateVolumeVisual(bgAudio.muted ? 0 : bgAudio.volume);
+          });
+        }
+      }
+
+      closeShieldBtn.addEventListener("click", hideWarning);
+      shieldOverlay.addEventListener("click", (e) => {
+        if (!isDevToolsLocked && !shieldBox.contains(e.target)) hideWarning();
+      });
+
+      const blockClipboard = (e) => {
+        e.preventDefault();
+        showShortcutWarning("Sao chép nội dung đã được tắt trên trang này.");
+      };
+      document.addEventListener("copy", blockClipboard);
+      document.addEventListener("cut", blockClipboard);
+      document.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        showShortcutWarning("Menu chuột phải đã được tắt trên trang này.");
+      });
+      document.addEventListener("dragstart", (e) => e.preventDefault());
+      document.addEventListener("selectstart", (e) => e.preventDefault());
+
+      document.addEventListener("keydown", (e) => {
+        const key = (e.key || "").toUpperCase();
+        const mod = e.ctrlKey || e.metaKey;
+        if (key === "ESCAPE" && !isDevToolsLocked && shieldOverlay.classList.contains("is-active")) {
+          hideWarning();
+          return;
+        }
+        if (
+          e.key === "F12" ||
+          (mod && e.shiftKey && (key === "I" || key === "J" || key === "C" || key === "K" || key === "E")) ||
+          (mod && (key === "U" || key === "S" || key === "P" || key === "C" || key === "A")) ||
+          (e.metaKey && e.altKey && (key === "I" || key === "J" || key === "C" || key === "U"))
+        ) {
+          e.preventDefault();
+          e.stopPropagation();
+          showShortcutWarning("Phím tắt kiểm tra phần tử và sao chép mã nguồn đã được tắt.");
+          return false;
+        }
+      });
+
+      const isDesktopPointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      const consoleTrap = new Image();
+      let consoleTriggered = false;
+      Object.defineProperty(consoleTrap, "id", {
+        get() {
+          consoleTriggered = true;
+          return "";
+        }
+      });
+
+      function detectDevTools(checkConsole = false) {
+        if (!isDesktopPointer) return;
+        const dockedOpen =
+          window.outerWidth > 0 &&
+          window.innerWidth > 0 &&
+          (window.outerWidth - window.innerWidth > 175 || window.outerHeight - window.innerHeight > 175);
+
+        let consoleOpen = false;
+        if (checkConsole) {
+          consoleTriggered = false;
+          try { console.debug(consoleTrap); } catch {}
+          consoleOpen = consoleTriggered;
+        }
+
+        if (dockedOpen || consoleOpen) {
+          lockForDevTools();
+        } else if (isDevToolsLocked) {
+          unlockFromDevTools();
+        }
+      }
+
+      if (isDesktopPointer) {
+        window.addEventListener("resize", () => detectDevTools(false), { passive: true });
+        setInterval(() => detectDevTools(true), 800);
+        detectDevTools(false);
+      }
+
+      // 2. Cached-Rect Fluent Specular Pointer Reveal & 3D Prism Tilt
+      if (isDesktopPointer) {
+        document.querySelectorAll(".fluent-glass").forEach((card) => {
+          let rafId = 0;
+          let cachedRect = null;
+          let mx = 0;
+          let my = 0;
+
+          card.addEventListener("pointerenter", () => { cachedRect = card.getBoundingClientRect(); }, { passive: true });
+          card.addEventListener("pointermove", (e) => {
+            if (!cachedRect) cachedRect = card.getBoundingClientRect();
+            mx = e.clientX - cachedRect.left;
+            my = e.clientY - cachedRect.top;
+            if (!rafId) {
+              rafId = requestAnimationFrame(() => {
+                card.style.setProperty("--mx", `${mx}px`);
+                card.style.setProperty("--my", `${my}px`);
+                card.style.setProperty("--glow", "0.94");
+                rafId = 0;
+              });
+            }
+          }, { passive: true });
+          card.addEventListener("pointerleave", () => {
+            if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+            cachedRect = null;
+            card.style.setProperty("--glow", "0.36");
+          }, { passive: true });
+        });
+
+        const tiltPrism = document.getElementById("tiltPrism");
+        if (tiltPrism) {
+          let rafId = 0;
+          let cachedRect = null;
+          let rx = 0;
+          let ry = 0;
+
+          tiltPrism.addEventListener("pointerenter", () => {
+            cachedRect = tiltPrism.getBoundingClientRect();
+            tiltPrism.classList.add("is-tilting");
+          }, { passive: true });
+          tiltPrism.addEventListener("pointermove", (e) => {
+            if (!cachedRect) cachedRect = tiltPrism.getBoundingClientRect();
+            const px = (e.clientX - cachedRect.left) / cachedRect.width - 0.5;
+            const py = (e.clientY - cachedRect.top) / cachedRect.height - 0.5;
+            rx = (-py * 14).toFixed(2);
+            ry = (px * 14).toFixed(2);
+            if (!rafId) {
+              rafId = requestAnimationFrame(() => {
+                tiltPrism.style.transform = `perspective(880px) rotateX(${rx}deg) rotateY(${ry}deg) translate3d(0, -3px, 0)`;
+                rafId = 0;
+              });
+            }
+          }, { passive: true });
+          tiltPrism.addEventListener("pointerleave", () => {
+            if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+            cachedRect = null;
+            tiltPrism.classList.remove("is-tilting");
+            tiltPrism.style.transform = "";
+          }, { passive: true });
+        }
+      }
+
+      // 3. Scroll-Linked Parallax
+      let scrollTicking = false;
+      window.addEventListener("scroll", () => {
+        if (!scrollTicking && giantDisplay && !isDevToolsLocked) {
+          scrollTicking = true;
+          requestAnimationFrame(() => {
+            giantDisplay.style.transform = `translate3d(-50%, ${window.scrollY * 0.14}px, 0)`;
+            scrollTicking = false;
+          });
+        }
+      }, { passive: true });
+
+      // 4. 12 Aurora Themes System (Tự lưu vào localStorage & mở lại giữ nguyên)
+      const themeList = [
+        { id: "aurora",   name: "Cực Quang",      vars: ["#050210", "#120832", "#060b22", "#5d34d0", "#ff006e", "#00f0ff", "#a855f7"] },
+        { id: "rose",     name: "Hoa Hồng Điện",  vars: ["#0c0208", "#260718", "#12061c", "#be123c", "#ff0055", "#ff7a59", "#a855f7"] },
+        { id: "ocean",    name: "Biển Phát Sáng", vars: ["#020b14", "#041c2c", "#081232", "#0284c7", "#00bbf9", "#00f5d4", "#6366f1"] },
+        { id: "solar",    name: "Bão Mặt Trời",   vars: ["#0d0502", "#261005", "#140822", "#d97706", "#fb5607", "#ffb703", "#a855f7"] },
+        { id: "emerald",  name: "Ngọc Lục Bảo",   vars: ["#020d0a", "#05221a", "#041524", "#059669", "#00f59b", "#00e5ff", "#3b82f6"] },
+        { id: "sakura",   name: "Hoàng Hôn Đào",  vars: ["#0d0410", "#250b28", "#0c0f28", "#db2777", "#ff70a6", "#60a5fa", "#c084fc"] },
+        { id: "amethyst", name: "Thạch Anh Tím",  vars: ["#070212", "#1b0938", "#0a0d26", "#7c3aed", "#f72585", "#4cc9f0", "#9d4edd"] },
+        { id: "horizon",  name: "Chân Trời Vàng", vars: ["#0b0702", "#221506", "#0b0d28", "#ca8a04", "#f97316", "#facc15", "#6366f1"] },
+        { id: "arctic",   name: "Băng Bắc Cực",   vars: ["#020814", "#081a34", "#090c26", "#2563eb", "#38bdf8", "#a5f3fc", "#818cf8"] },
+        { id: "eclipse",  name: "Nhật Thực Đỏ",   vars: ["#0d0204", "#28060c", "#140718", "#991b1b", "#ef4444", "#fb923c", "#f43f5e"] },
+        { id: "neonmint", name: "Bạc Hà Neon",    vars: ["#030d09", "#072219", "#061128", "#0d9488", "#2dd4bf", "#a3e635", "#3b82f6"] },
+        { id: "galaxy",   name: "Ngân Hà Đêm",    vars: ["#030412", "#0e1036", "#160728", "#4338ca", "#f472b6", "#60a5fa", "#c084fc"] }
+      ];
+
+      const themeGrid = document.getElementById("themeGrid");
+      let activeThemeId = "aurora";
+      try {
+        const stored = localStorage.getItem("qhuy_theme");
+        if (stored && themeList.some((t) => t.id === stored)) {
+          activeThemeId = stored;
+        }
+      } catch {}
+
+      function applyTheme(themeId, animatePulse = true) {
+        const found = themeList.find((t) => t.id === themeId) || themeList[0];
+        activeThemeId = found.id;
+        if (window.__QHUY_APPLY_THEME_VARS) {
+          window.__QHUY_APPLY_THEME_VARS(found.vars);
+        }
+
+        themeGrid.querySelectorAll(".theme-card").forEach((card) => {
+          const isMatch = card.dataset.theme === found.id;
+          card.classList.toggle("is-selected", isMatch);
+          card.setAttribute("aria-checked", String(isMatch));
+        });
+
+        try {
+          localStorage.setItem("qhuy_theme", found.id);
+        } catch {}
+
+        if (animatePulse) pulseIsland();
+      }
+
+      themeList.forEach((theme) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `theme-card${theme.id === activeThemeId ? " is-selected" : ""}`;
+        btn.dataset.theme = theme.id;
+        btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", String(theme.id === activeThemeId));
+
+        const swatch = document.createElement("span");
+        swatch.className = "theme-swatch";
+        swatch.style.background = `linear-gradient(135deg, ${theme.vars[5]}, ${theme.vars[3]} 52%, ${theme.vars[4]})`;
+
+        const label = document.createElement("span");
+        label.className = "theme-label";
+        label.textContent = theme.name;
+
+        btn.appendChild(swatch);
+        btn.appendChild(label);
+        btn.addEventListener("click", () => applyTheme(theme.id, true));
+        themeGrid.appendChild(btn);
+      });
+
+      /* =====================================================================
+         5. HƯỚNG DẪN THÊM NHẠC MỚI VÀO DYNAMIC ISLAND:
+            Bước 1: Chép file nhạc (.mp3) vào cùng thư mục với file HTML này
+                    (ví dụ: nhac1.mp3, nhac2.mp3, nhac3.mp3...).
+            Bước 2: Thêm 1 dòng mới vào danh sách `musicTracks` bên dưới theo mẫu:
+                    { title: "Tên hiển thị bài hát", src: "ten_file_nhac.mp3" },
+            Bước 3: Lưu file và tải lại trang — nút chọn bài hát sẽ tự động hiện
+                    trong Dynamic Island.
+         ===================================================================== */
+      const musicTracks = [
+        { title: "Teeth", src: "nhac1.mp3" },
+        { title: "Sơn Thuỷ Trùng Mây x Thuỷ Chung x Yến Vô Hiết", src: "nhac2.mp3" }
+        // Ví dụ thêm bài mới:
+        // ,{ title: "Nhạc 3", src: "nhac3.mp3" }
+      ];
+
+      const bgAudio = document.getElementById("bgAudio");
+      const dynamicIsland = document.getElementById("dynamicIsland");
+      const islandToggleBtn = document.getElementById("islandToggleBtn");
+      const islandThemeShortcut = document.getElementById("islandThemeShortcut");
+      const islandTabBtns = document.querySelectorAll(".island-tab-btn");
+      const panelMusic = document.getElementById("panelMusic");
+      const panelThemes = document.getElementById("panelThemes");
+
+      const islandQuickPlayBtn = document.getElementById("islandQuickPlayBtn");
+      const miniPlayIcon = document.getElementById("miniPlayIcon");
+      const islandMiniTrack = document.getElementById("islandMiniTrack");
+
+      const playerTitle = document.getElementById("playerTitle");
+      const loopToggleBtn = document.getElementById("loopToggleBtn");
+      const loopLabel = document.getElementById("loopLabel");
+      const mainPlayBtn = document.getElementById("mainPlayBtn");
+      const prevTrackBtn = document.getElementById("prevTrackBtn");
+      const nextTrackBtn = document.getElementById("nextTrackBtn");
+      const muteBtn = document.getElementById("muteBtn");
+      const playlistPills = document.getElementById("playlistPills");
+
+      const miniEqBars = Array.from(document.querySelectorAll("#miniEqBars .eq-bar"));
+      const spectrumStage = document.getElementById("spectrumStage");
+      const playerDiscBeat = document.getElementById("playerDiscBeat");
+      const prismBeatOrbit = document.getElementById("prismBeatOrbit");
+
+      const progressTrack = document.getElementById("progressTrack");
+      const progressFill = document.getElementById("progressFill");
+      const progressThumb = document.getElementById("progressThumb");
+      const currentTimeLabel = document.getElementById("currentTimeLabel");
+      const durationLabel = document.getElementById("durationLabel");
+
+      const volumeTrack = document.getElementById("volumeTrack");
+      const volumeFill = document.getElementById("volumeFill");
+      const volumeThumb = document.getElementById("volumeThumb");
+      const volumePctLabel = document.getElementById("volumePctLabel");
+
+      const SPEC_COUNT = 16;
+      const specBars = [];
+      for (let i = 0; i < SPEC_COUNT; i++) {
+        const bar = document.createElement("span");
+        bar.className = "spec-bar";
+        spectrumStage.appendChild(bar);
+        specBars.push(bar);
+      }
+
+      let currentTrackIndex = 0;
+      let isSeekingProgress = false;
+      let hasEnteredSite = false;
+      let lastTimeText = "0:00";
+      let cachedProgressWidth = 0;
+      let cachedVolumeWidth = 0;
+      let activeIslandTab = "music";
+
+      // Âm lượng mặc định 23% êm tai & tự lặp bài đang chọn
+      let isLoopEnabled = true;
+      let savedVolume = 0.23;
+      try {
+        const storedLoop = localStorage.getItem("qhuy_loop");
+        if (storedLoop !== null) isLoopEnabled = storedLoop === "1";
+        const storedVol = parseFloat(localStorage.getItem("qhuy_volume"));
+        if (Number.isFinite(storedVol) && storedVol >= 0 && storedVol <= 1) {
+          savedVolume = storedVol;
+        }
+      } catch {}
+
+      bgAudio.volume = savedVolume;
+      bgAudio.loop = isLoopEnabled;
+
+      // Real-Time Web Audio Analyser (100% Beat Sync)
+      let audioCtx = null;
+      let analyserNode = null;
+      let freqBuffer = null;
+      let vizRafId = 0;
+      const specSmoothed = new Float32Array(SPEC_COUNT);
+      const miniSmoothed = new Float32Array(miniEqBars.length);
+
+      function initAudioAnalyser() {
+        if (analyserNode) return true;
+        if (window.location.protocol === "file:") return false;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return false;
+        try {
+          audioCtx = new AudioCtx();
+          const source = audioCtx.createMediaElementSource(bgAudio);
+          analyserNode = audioCtx.createAnalyser();
+          analyserNode.fftSize = 64;
+          analyserNode.smoothingTimeConstant = 0.72;
+          source.connect(analyserNode);
+          analyserNode.connect(audioCtx.destination);
+          freqBuffer = new Uint8Array(analyserNode.frequencyBinCount);
+          return true;
+        } catch {
+          analyserNode = null;
+          return false;
+        }
+      }
+
+      function resetVisualizerBars() {
+        for (let i = 0; i < specBars.length; i++) {
+          specSmoothed[i] = 0.14;
+          specBars[i].style.transform = "scaleY(0.14)";
+        }
+        for (let i = 0; i < miniEqBars.length; i++) {
+          miniSmoothed[i] = 0.22;
+          miniEqBars[i].style.transform = "scaleY(0.22)";
+        }
+        if (playerDiscBeat) playerDiscBeat.style.transform = "scale3d(1, 1, 1)";
+        if (prismBeatOrbit) prismBeatOrbit.style.transform = "scale3d(1, 1, 1)";
+      }
+
+      function renderBeatFrame(now) {
+        if (bgAudio.paused || isDevToolsLocked) {
+          vizRafId = 0;
+          resetVisualizerBars();
+          return;
+        }
+
+        let bassSum = 0;
+        let hasLiveData = false;
+
+        if (analyserNode && freqBuffer) {
+          analyserNode.getByteFrequencyData(freqBuffer);
+          for (let k = 0; k < 18; k++) {
+            if (freqBuffer[k] > 0) { hasLiveData = true; break; }
+          }
+        }
+
+        if (hasLiveData) {
+          for (let i = 0; i < SPEC_COUNT; i++) {
+            const binIndex = Math.min(24, 1 + Math.floor((i / SPEC_COUNT) * 18));
+            const raw = freqBuffer[binIndex] / 255;
+            const boosted = Math.min(1, Math.pow(raw, 0.85) * 1.12);
+            const target = 0.14 + boosted * 0.86;
+            specSmoothed[i] = specSmoothed[i] * 0.45 + target * 0.55;
+            specBars[i].style.transform = `scaleY(${specSmoothed[i].toFixed(3)})`;
+          }
+          for (let i = 0; i < miniEqBars.length; i++) {
+            const binIndex = 1 + i * 3;
+            const raw = freqBuffer[binIndex] / 255;
+            const target = 0.22 + Math.min(1, raw * 1.15) * 0.78;
+            miniSmoothed[i] = miniSmoothed[i] * 0.42 + target * 0.58;
+            miniEqBars[i].style.transform = `scaleY(${miniSmoothed[i].toFixed(3)})`;
+          }
+          bassSum = (freqBuffer[1] + freqBuffer[2] + freqBuffer[3]) / (3 * 255);
+        } else {
+          const t = now * 0.008;
+          for (let i = 0; i < SPEC_COUNT; i++) {
+            const wave = 0.35 + 0.55 * Math.abs(Math.sin(t + i * 0.55) * Math.cos(t * 0.65 - i * 0.25));
+            specBars[i].style.transform = `scaleY(${wave.toFixed(3)})`;
+          }
+          for (let i = 0; i < miniEqBars.length; i++) {
+            const wave = 0.3 + 0.65 * Math.abs(Math.sin(t * 1.15 + i * 0.8));
+            miniEqBars[i].style.transform = `scaleY(${wave.toFixed(3)})`;
+          }
+          bassSum = 0.25 * Math.abs(Math.sin(t));
+        }
+
+        const discScale = (1 + bassSum * 0.09).toFixed(3);
+        const prismScale = (1 + bassSum * 0.045).toFixed(3);
+        if (playerDiscBeat) playerDiscBeat.style.transform = `scale3d(${discScale}, ${discScale}, 1)`;
+        if (prismBeatOrbit) prismBeatOrbit.style.transform = `scale3d(${prismScale}, ${prismScale}, 1)`;
+
+        vizRafId = requestAnimationFrame(renderBeatFrame);
+      }
+
+      function startVisualizerLoop() { if (!vizRafId) vizRafId = requestAnimationFrame(renderBeatFrame); }
+      function stopVisualizerLoop() {
+        if (vizRafId) { cancelAnimationFrame(vizRafId); vizRafId = 0; }
+        resetVisualizerBars();
+      }
+
+      function formatTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return "0:00";
+        const mins = Math.floor(sec / 60);
+        const secs = Math.floor(sec % 60);
+        return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+      }
+
+      function pulseIsland() {
+        dynamicIsland.classList.remove("is-pulsing");
+        void dynamicIsland.offsetWidth;
+        dynamicIsland.classList.add("is-pulsing");
+      }
+
+      function refreshSliderWidths() {
+        cachedProgressWidth = progressTrack.clientWidth;
+        cachedVolumeWidth = volumeTrack.clientWidth;
+      }
+
+      function switchIslandTab(tabName) {
+        activeIslandTab = tabName;
+        islandTabBtns.forEach((btn) => {
+          const match = btn.dataset.tab === tabName;
+          btn.classList.toggle("is-active", match);
+          btn.setAttribute("aria-selected", String(match));
+        });
+        panelMusic.classList.toggle("is-visible", tabName === "music");
+        panelThemes.classList.toggle("is-visible", tabName === "themes");
+        islandThemeShortcut.classList.toggle("is-active", tabName === "themes" && dynamicIsland.classList.contains("is-expanded"));
+
+        if (tabName === "music" && dynamicIsland.classList.contains("is-expanded")) {
+          requestAnimationFrame(() => {
+            refreshSliderWidths();
+            updateProgressVisual(bgAudio.duration ? bgAudio.currentTime / bgAudio.duration : 0);
+            updateVolumeVisual(bgAudio.muted ? 0 : bgAudio.volume);
+          });
+        }
+      }
+
+      function setIslandExpanded(expanded) {
+        dynamicIsland.classList.toggle("is-expanded", expanded);
+        islandToggleBtn.classList.toggle("is-active-swap", expanded);
+        islandToggleBtn.setAttribute("aria-expanded", String(expanded));
+        islandToggleBtn.setAttribute("aria-label", expanded ? "Đóng Dynamic Island" : "Mở rộng Dynamic Island");
+        islandThemeShortcut.classList.toggle("is-active", expanded && activeIslandTab === "themes");
+
+        if (expanded && activeIslandTab === "music") {
+          requestAnimationFrame(() => {
+            refreshSliderWidths();
+            updateProgressVisual(bgAudio.duration ? bgAudio.currentTime / bgAudio.duration : 0);
+            updateVolumeVisual(bgAudio.muted ? 0 : bgAudio.volume);
+          });
+        }
+      }
+
+      islandToggleBtn.addEventListener("click", () => {
+        setIslandExpanded(!dynamicIsland.classList.contains("is-expanded"));
+      });
+
+      islandThemeShortcut.addEventListener("click", () => {
+        const isOpen = dynamicIsland.classList.contains("is-expanded");
+        if (isOpen && activeIslandTab === "themes") {
+          setIslandExpanded(false);
+        } else {
+          switchIslandTab("themes");
+          setIslandExpanded(true);
+        }
+      });
+
+      islandTabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => switchIslandTab(btn.dataset.tab));
+      });
+
+      function syncLoopUI() {
+        bgAudio.loop = isLoopEnabled;
+        loopToggleBtn.classList.toggle("is-on", isLoopEnabled);
+        loopToggleBtn.setAttribute("aria-pressed", String(isLoopEnabled));
+        loopLabel.textContent = isLoopEnabled ? "Lặp: Bật" : "Lặp: Tắt";
+      }
+
+      loopToggleBtn.addEventListener("click", () => {
+        isLoopEnabled = !isLoopEnabled;
+        syncLoopUI();
+        try {
+          localStorage.setItem("qhuy_loop", isLoopEnabled ? "1" : "0");
+        } catch {}
+        pulseIsland();
+      });
+
+      function updateProgressVisual(ratio) {
+        const clamped = Math.min(1, Math.max(0, ratio));
+        progressFill.style.transform = `scaleX(${clamped.toFixed(4)})`;
+        if (cachedProgressWidth > 0) {
+          progressThumb.style.transform = `translate3d(${(clamped * cachedProgressWidth).toFixed(1)}px, -50%, 0) translate3d(-50%, 0, 0)`;
+        }
+        progressTrack.setAttribute("aria-valuenow", String(Math.round(clamped * 100)));
+      }
+
+      function updateVolumeVisual(vol) {
+        const clamped = Math.min(1, Math.max(0, vol));
+        volumeFill.style.transform = `scaleX(${clamped.toFixed(4)})`;
+        if (cachedVolumeWidth > 0) {
+          volumeThumb.style.transform = `translate3d(${(clamped * cachedVolumeWidth).toFixed(1)}px, -50%, 0) translate3d(-50%, 0, 0)`;
+        }
+        const pct = Math.round(clamped * 100);
+        volumePctLabel.textContent = `${pct}%`;
+        volumeTrack.setAttribute("aria-valuenow", String(pct));
+        muteBtn.classList.toggle("is-active-swap", clamped === 0 || bgAudio.muted);
+      }
+
+      function bindDraggableSlider(trackEl, onUpdate, onEnd) {
+        let dragging = false;
+        let cachedRect = null;
+
+        function computeRatio(clientX) {
+          if (!cachedRect) cachedRect = trackEl.getBoundingClientRect();
+          return Math.min(1, Math.max(0, (clientX - cachedRect.left) / cachedRect.width));
+        }
+
+        trackEl.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          cachedRect = trackEl.getBoundingClientRect();
+          refreshSliderWidths();
+          trackEl.classList.add("is-dragging");
+          trackEl.setPointerCapture(e.pointerId);
+          onUpdate(computeRatio(e.clientX));
+        });
+
+        trackEl.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          onUpdate(computeRatio(e.clientX));
+        });
+
+        const endDrag = (e) => {
+          if (!dragging) return;
+          dragging = false;
+          trackEl.classList.remove("is-dragging");
+          if (onEnd) onEnd(computeRatio(e.clientX));
+          cachedRect = null;
+        };
+
+        trackEl.addEventListener("pointerup", endDrag);
+        trackEl.addEventListener("pointercancel", endDrag);
+      }
+
+      bindDraggableSlider(
+        progressTrack,
+        (ratio) => {
+          isSeekingProgress = true;
+          updateProgressVisual(ratio);
+          if (bgAudio.duration) {
+            const nextTxt = formatTime(ratio * bgAudio.duration);
+            if (nextTxt !== lastTimeText) {
+              lastTimeText = nextTxt;
+              currentTimeLabel.textContent = nextTxt;
+            }
+          }
+        },
+        (ratio) => {
+          if (bgAudio.duration) bgAudio.currentTime = ratio * bgAudio.duration;
+          isSeekingProgress = false;
+        }
+      );
+
+      bindDraggableSlider(
+        volumeTrack,
+        (ratio) => {
+          bgAudio.muted = ratio === 0;
+          bgAudio.volume = ratio;
+          if (ratio > 0) savedVolume = ratio;
+          updateVolumeVisual(ratio);
+        },
+        (ratio) => {
+          try {
+            localStorage.setItem("qhuy_volume", String(ratio.toFixed(2)));
+          } catch {}
+        }
+      );
+
+      muteBtn.addEventListener("click", () => {
+        if (bgAudio.muted || bgAudio.volume === 0) {
+          bgAudio.muted = false;
+          bgAudio.volume = savedVolume > 0 ? savedVolume : 0.23;
+          updateVolumeVisual(bgAudio.volume);
+        } else {
+          savedVolume = bgAudio.volume > 0 ? bgAudio.volume : 0.23;
+          bgAudio.muted = true;
+          updateVolumeVisual(0);
+        }
+      });
+
+      function renderPlaylistPills() {
+        playlistPills.innerHTML = "";
+        musicTracks.forEach((track, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `track-pill${idx === currentTrackIndex ? " is-active" : ""}`;
+          btn.textContent = track.title;
+          btn.addEventListener("click", () => loadTrack(idx, true));
+          playlistPills.appendChild(btn);
+        });
+      }
+
+      function syncPlayUI(playing) {
+        dynamicIsland.classList.toggle("is-playing", playing);
+        miniPlayIcon.classList.toggle("is-active-swap", playing);
+        mainPlayBtn.classList.toggle("is-active-swap", playing);
+        mainPlayBtn.setAttribute("aria-label", playing ? "Tạm dừng nhạc" : "Phát nhạc");
+        if (playing) startVisualizerLoop();
+        else stopVisualizerLoop();
+      }
+
+      async function playAudioSafe() {
+        if (isDevToolsLocked) return false;
+        initAudioAnalyser();
+        if (audioCtx && audioCtx.state === "suspended") {
+          try { await audioCtx.resume(); } catch {}
+        }
+        try {
+          await bgAudio.play();
+          syncPlayUI(true);
+          return true;
+        } catch {
+          syncPlayUI(false);
+          return false;
+        }
+      }
+
+      function loadTrack(index, autoPlay = false) {
+        if (!musicTracks.length) return;
+        currentTrackIndex = (index + musicTracks.length) % musicTracks.length;
+        const track = musicTracks[currentTrackIndex];
+
+        bgAudio.loop = isLoopEnabled;
+        bgAudio.src = track.src;
+        bgAudio.load();
+
+        islandMiniTrack.textContent = track.title;
+        playerTitle.textContent = track.title;
+        lastTimeText = "0:00";
+        currentTimeLabel.textContent = "0:00";
+        durationLabel.textContent = "0:00";
+        updateProgressVisual(0);
+
+        playlistPills.querySelectorAll(".track-pill").forEach((pill, i) => {
+          pill.classList.toggle("is-active", i === currentTrackIndex);
+        });
+
+        pulseIsland();
+
+        if (autoPlay) playAudioSafe();
+        else syncPlayUI(false);
+      }
+
+      function togglePlayback() {
+        if (!musicTracks.length || isDevToolsLocked) return;
+        if (!bgAudio.getAttribute("src")) {
+          loadTrack(currentTrackIndex, true);
+          return;
+        }
+        if (bgAudio.paused) {
+          playAudioSafe().then((ok) => { if (ok) pulseIsland(); });
+        } else {
+          bgAudio.pause();
+          syncPlayUI(false);
+          pulseIsland();
+        }
+      }
+
+      islandQuickPlayBtn.addEventListener("click", togglePlayback);
+      mainPlayBtn.addEventListener("click", togglePlayback);
+      prevTrackBtn.addEventListener("click", () => loadTrack(currentTrackIndex - 1, true));
+      nextTrackBtn.addEventListener("click", () => loadTrack(currentTrackIndex + 1, true));
+
+      bgAudio.addEventListener("loadedmetadata", () => {
+        durationLabel.textContent = formatTime(bgAudio.duration);
+      });
+
+      bgAudio.addEventListener("timeupdate", () => {
+        if (isSeekingProgress || !bgAudio.duration) return;
+        updateProgressVisual(bgAudio.currentTime / bgAudio.duration);
+        const nextTxt = formatTime(bgAudio.currentTime);
+        if (nextTxt !== lastTimeText) {
+          lastTimeText = nextTxt;
+          currentTimeLabel.textContent = nextTxt;
+        }
+      });
+
+      bgAudio.addEventListener("ended", () => {
+        if (isLoopEnabled) {
+          bgAudio.currentTime = 0;
+          playAudioSafe();
+        } else {
+          loadTrack(currentTrackIndex + 1, true);
+        }
+      });
+
+      bgAudio.addEventListener("error", () => {
+        syncPlayUI(false);
+      });
+
+      window.addEventListener("resize", () => {
+        if (!isDevToolsLocked && dynamicIsland.classList.contains("is-expanded") && activeIslandTab === "music") {
+          refreshSliderWidths();
+          updateProgressVisual(bgAudio.duration ? bgAudio.currentTime / bgAudio.duration : 0);
+          updateVolumeVisual(bgAudio.muted ? 0 : bgAudio.volume);
+        }
+      }, { passive: true });
+
+      applyTheme(activeThemeId, false);
+      syncLoopUI();
+      renderPlaylistPills();
+      updateVolumeVisual(savedVolume);
+      loadTrack(0, false);
+
+      function enterBioExperience() {
+        if (hasEnteredSite || isDevToolsLocked) return;
+        hasEnteredSite = true;
+        document.body.classList.add("is-entered");
+        entryGate.setAttribute("aria-hidden", "true");
+        playAudioSafe().then((ok) => { if (ok) pulseIsland(); });
+      }
+
+      entryGate.addEventListener("click", (e) => {
+        if (e.button && e.button !== 0) return;
+        enterBioExperience();
+      });
+
+      entryGate.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          enterBioExperience();
+        }
+      });
+
+      // 6. Orbital Split Stack & Dynamic Island Language Sync
+      const stackData = {
+        cpp: {
+          name: "C++",
+          title: "C++ — Xử lý hệ thống & hiệu năng",
+          desc: "Dùng cho các tác vụ đòi hỏi tốc độ thực thi cao, kiểm soát bộ nhớ chặt chẽ và xây dựng module nền tảng ổn định.",
+          tags: ["Tối ưu tốc độ", "Quản lý bộ nhớ", "Native App"],
+          accent: "#00F0FF"
+        },
+        cs: {
+          name: "C#",
+          title: "C# — Phát triển ứng dụng & công cụ",
+          desc: "Xây dựng phần mềm desktop, công cụ hỗ trợ và cấu trúc hướng đối tượng mạch lạc trong hệ sinh thái .NET.",
+          tags: [".NET", "Desktop Tool", "Hướng đối tượng"],
+          accent: "#A855F7"
+        },
+        html: {
+          name: "HTML",
+          title: "HTML — Khung cấu trúc giao diện web",
+          desc: "Tổ chức bố cục ngữ nghĩa rõ ràng, dễ tiếp cận và tối ưu nền tảng hiển thị trên đa dạng kích thước màn hình.",
+          tags: ["Semantic Web", "Responsive", "Cấu trúc chuẩn"],
+          accent: "#FF006E"
+        },
+        js: {
+          name: "JS",
+          title: "JavaScript — Tương tác & chuyển động",
+          desc: "Điều khiển trạng thái giao diện, hiệu ứng phản hồi theo thao tác chuột và logic xử lý mượt mà phía trình duyệt.",
+          tags: ["DOM & Events", "Animation", "Web App"],
+          accent: "#FACC15"
+        },
+        lua: {
+          name: "Lua",
+          title: "Lua — Scripting gọn nhẹ & linh hoạt",
+          desc: "Viết kịch bản mở rộng, tự động hóa tác vụ và nhúng logic nhanh vào các nền tảng hỗ trợ Lua.",
+          tags: ["Scripting", "Tự động hóa", "Gọn nhẹ"],
+          accent: "#3B82F6"
+        }
+      };
+
+      const railItems = document.querySelectorAll(".rail-item");
+      const railSlider = document.getElementById("railSlider");
+      const islandLangBtns = document.querySelectorAll(".island-lang-btn");
+      const stageViewport = document.getElementById("stageViewport");
+      const stageIconSlot = document.getElementById("stageIconSlot");
+      const stageBadge = document.getElementById("stageBadge");
+      const stageHeading = document.getElementById("stageHeading");
+      const stageDesc = document.getElementById("stageDesc");
+      const stageTags = document.getElementById("stageTags");
+
+      function selectLanguage(langKey, animate = true) {
+        const info = stackData[langKey];
+        if (!info) return;
+
+        let activeIndex = 0;
+        let activeSvg = null;
+        railItems.forEach((btn, idx) => {
+          const isMatch = btn.dataset.lang === langKey;
+          btn.classList.toggle("is-selected", isMatch);
+          btn.setAttribute("aria-selected", String(isMatch));
+          if (isMatch) {
+            activeIndex = idx;
+            activeSvg = btn.querySelector(".rail-icon svg");
+          }
+        });
+
+        railSlider.style.transform = `translate3d(0, ${activeIndex * 76}px, 0)`;
+
+        islandLangBtns.forEach((btn) => {
+          btn.classList.toggle("is-active", btn.dataset.lang === langKey);
+        });
+
+        stageViewport.style.setProperty("--stage-accent", info.accent);
+        stageBadge.textContent = info.name;
+        stageHeading.textContent = info.title;
+        stageDesc.textContent = info.desc;
+
+        stageTags.innerHTML = "";
+        info.tags.forEach((label) => {
+          const span = document.createElement("span");
+          span.className = "stage-tag";
+          span.textContent = label;
+          stageTags.appendChild(span);
+        });
+
+        if (activeSvg) {
+          stageIconSlot.innerHTML = "";
+          const cloned = activeSvg.cloneNode(true);
+          cloned.style.width = "64px";
+          cloned.style.height = "64px";
+          stageIconSlot.appendChild(cloned);
+        }
+
+        if (animate) {
+          stageViewport.classList.remove("is-switching");
+          void stageViewport.offsetWidth;
+          stageViewport.classList.add("is-switching");
+          pulseIsland();
+        }
+      }
+
+      railItems.forEach((btn) => btn.addEventListener("click", () => selectLanguage(btn.dataset.lang, true)));
+      islandLangBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectLanguage(btn.dataset.lang, true);
+          document.getElementById("stack")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+
+      selectLanguage("cpp", false);
+
+      // 7. Active Section Tracking
+      const navLinks = document.querySelectorAll(".island-link");
+      const sections = ["intro", "stack"].map((id) => document.getElementById(id)).filter(Boolean);
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              navLinks.forEach((link) => {
+                link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`);
+              });
+            }
+          });
+        },
+        { threshold: 0.45 }
+      );
+      sections.forEach((sec) => sectionObserver.observe(sec));
+    })();
+  </script>
+</body>
+</html>
